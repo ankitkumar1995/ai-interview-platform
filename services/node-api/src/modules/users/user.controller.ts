@@ -130,3 +130,21 @@ export async function revokeSession(req: AuthRequest, res: Response) {
     });
   }
 }
+
+export async function updateAvatar(req: AuthRequest, res: Response) {
+  try {
+    const { avatarUrl } = req.body;
+
+    const user = await userService.updateAvatar(req.userId!, avatarUrl);
+
+    return res.json({
+      success: true,
+      user,
+    });
+  } catch {
+    return res.status(400).json({
+      success: false,
+      message: 'Failed',
+    });
+  }
+}

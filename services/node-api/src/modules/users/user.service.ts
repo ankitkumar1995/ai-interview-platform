@@ -108,3 +108,15 @@ export async function revokeSession(userId: string, sessionId: string) {
 
   return true;
 }
+
+export async function updateAvatar(userId: string, avatarUrl: string) {
+  return prisma.user.update({
+    where: {
+      id: userId,
+    },
+
+    data: {
+      avatarUrl,
+    },
+  });
+}

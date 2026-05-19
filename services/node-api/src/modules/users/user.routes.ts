@@ -7,6 +7,7 @@ import {
   getPublicProfile,
   removeSkill,
   revokeSession,
+  updateAvatar,
   updateProfile,
 } from './user.controller';
 
@@ -23,4 +24,6 @@ router.delete('/skills/:skillId', protect, removeSkill);
 router.get('/public/:userId', getPublicProfile);
 router.get('/sessions', protect, getMySessions);
 router.delete('/sessions/:sessionId', protect, revokeSession);
+router.patch('/avatar', protect, updateAvatar);
+
 export default router;
