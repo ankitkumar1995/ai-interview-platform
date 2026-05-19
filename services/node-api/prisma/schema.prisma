@@ -26,6 +26,23 @@ enum ResumeStatus {
   FAILED
 }
 
+enum InterviewStatus {
+  DRAFT
+  SCHEDULED
+  LIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum InterviewType {
+  DSA
+  SYSTEM_DESIGN
+  FRONTEND
+  BACKEND
+  FULLSTACK
+  HR
+}
+
 model User {
   id        String  @id @default(uuid())
   email     String  @unique
@@ -50,8 +67,11 @@ model User {
 
   sessions Session[]
 
-  skills    Skill[]
-  resumes   Resume[]
+  skills                  Skill[]
+  resumes                 Resume[]
+  createdInterviews       Interview[]            @relation("InterviewCreator")
+  interviewParticipations InterviewParticipant[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -115,4 +135,50 @@ model Resume {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model Interview {
+  id String @id @default(uuid())
+
+  title String
+
+  description String?
+
+  type InterviewType
+
+  status InterviewStatus @default(DRAFT)
+
+  scheduledAt DateTime?
+
+  startedAt DateTime?
+
+  endedAt DateTime?
+
+  durationMinutes Int?
+
+  createdById String
+  createdBy   User   @relation("InterviewCreator", fields: [createdById], references: [id])
+
+  participants InterviewParticipant[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model InterviewParticipant {
+  id String @id @default(uuid())
+
+  interviewId String
+  interview   Interview @relation(fields: [interviewId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  role String
+
+  joinedAt DateTime?
+
+  leftAt DateTime?
+
+  createdAt DateTime @default(now())
 }
