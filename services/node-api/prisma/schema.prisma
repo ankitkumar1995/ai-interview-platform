@@ -25,11 +25,25 @@ model User {
   password  String
   firstName String?
   lastName  String?
+  headline  String?
+  bio       String?
+
+  avatarUrl String?
+
+  country String?
+  city    String?
+
+  githubUrl    String?
+  linkedinUrl  String?
+  portfolioUrl String?
+
+  yearsOfExperience Int?
 
   role UserRole @default(CANDIDATE)
 
   sessions Session[]
 
+  skills    Skill[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -53,4 +67,20 @@ model Session {
   updatedAt DateTime @updatedAt
 
   @@map("sessions")
+}
+
+model Skill {
+  id String @id @default(uuid())
+
+  name String
+
+  level String?
+
+  years Int?
+
+  userId String
+
+  user User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
 }
