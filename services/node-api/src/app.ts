@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import authRoutes from './modules/auth/auth.routes';
 import userRoutes from './modules/users/user.routes';
 import uploadRoutes from './modules/uploads/upload.routes';
+import resumeRoutes from './modules/resumes/resume.routes';
 
 // Initialize Express app
 const app = express();
@@ -49,4 +50,5 @@ app.use('/api/v1/auth', authRoutes);
 
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/uploads', uploadRoutes);
+app.use('/api/v1/resumes', resumeRoutes);
 export default app;

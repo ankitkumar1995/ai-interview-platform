@@ -19,6 +19,13 @@ enum UserRole {
   CANDIDATE
 }
 
+enum ResumeStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
 model User {
   id        String  @id @default(uuid())
   email     String  @unique
@@ -44,6 +51,7 @@ model User {
   sessions Session[]
 
   skills    Skill[]
+  resumes   Resume[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -83,4 +91,28 @@ model Skill {
   user User @relation(fields: [userId], references: [id])
 
   createdAt DateTime @default(now())
+}
+
+model Resume {
+  id String @id @default(uuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  fileUrl      String
+  originalName String
+
+  fileSize Int
+  mimeType String
+
+  version Int @default(1)
+
+  extractedText String?
+
+  atsScore Float?
+
+  status ResumeStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
