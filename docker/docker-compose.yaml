@@ -1,0 +1,30 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: ai-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ai_interview_platform
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: ai-redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  node-api:
+    build:
+      context: ./services/node-api
+    container_name: node-api
+    restart: always
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+      - redis
