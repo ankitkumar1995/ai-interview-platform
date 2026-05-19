@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# build
+dist
+build
+
+# env
+.env
+.env.local
+
+# turbo
+.turbo
+
+# logs
+logs
+*.log
+
+# prisma
+prisma/migrations
+
+# OS
+.DS_Store
+
+# vscode
+.vscode
+
+# docker
+docker-data
+
+# coverage
+coverage
+
+# Go
+bin
+vendor
+
+# pnpm
+pnpm-lock.yaml
