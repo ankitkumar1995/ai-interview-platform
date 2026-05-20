@@ -20,3 +20,17 @@ export const createInterviewSchema = z.object({
 
   participantIds: z.array(z.string()),
 });
+
+export const updateInterviewSchema = z.object({
+  title: z.string().optional(),
+
+  description: z.string().optional(),
+
+  scheduledAt: z.string().optional(),
+
+  durationMinutes: z.number().optional(),
+
+  status: z
+    .enum(['DRAFT', 'SCHEDULED', 'LIVE', 'COMPLETED', 'CANCELLED'])
+    .optional(),
+});

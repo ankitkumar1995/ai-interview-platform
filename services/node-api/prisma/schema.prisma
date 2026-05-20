@@ -156,6 +156,12 @@ model Interview {
 
   durationMinutes Int?
 
+  roomId String? @unique
+
+  meetingToken String?
+
+  cancelReason String?
+
   createdById String
   createdBy   User   @relation("InterviewCreator", fields: [createdById], references: [id])
 
