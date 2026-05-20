@@ -1,0 +1,8 @@
+run:
+	air
+
+build:
+	go build -o main ./cmd
+
+start:
+	./main
